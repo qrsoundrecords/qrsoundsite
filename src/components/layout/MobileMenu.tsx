@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { NavLink, Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu } from "lucide-react";
@@ -38,6 +39,19 @@ export default function MobileMenu({
     };
   }, [open]);
 
+  // Esc closes the dialog and returns focus to the burger button.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <>
       <button
@@ -50,14 +64,19 @@ export default function MobileMenu({
         <Menu size={18} strokeWidth={1.5} />
       </button>
 
-      <AnimatePresence>
+      {/* Portalled to <body>: the header carries a backdrop-filter, which
+          would become the containing block for this fixed panel and shrink
+          the backdrop to the header box (menu links would float over the page
+          with no scrim behind them). */}
+      {createPortal(
+        <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[80] bg-bg/97 backdrop-blur-xl flex flex-col"
+            className="fixed inset-0 z-[80] bg-bg/85 backdrop-blur-2xl flex flex-col"
             role="dialog"
             aria-modal="true"
             aria-label="Menu"
@@ -108,7 +127,9 @@ export default function MobileMenu({
             </div>
           </motion.div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>,
+        document.body,
+      )}
     </>
   );
 }
