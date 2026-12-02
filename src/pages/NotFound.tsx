@@ -15,7 +15,7 @@ export default function NotFound() {
         </p>
         <div className="mt-10 flex justify-center gap-4">
           <Link to="/" className="btn btn-solid">
-            <span className="flex items-center gap-3">Back to the cube</span>
+            <span className="flex items-center gap-3">Back to the speaker</span>
           </Link>
           <Link to="/releases" className="btn btn-ghost">
             <span className="flex items-center gap-3">Browse releases</span>

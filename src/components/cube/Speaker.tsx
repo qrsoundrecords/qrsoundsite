@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import CubeFace, { SECTIONS, SIZE, type Section } from "./CubeFace";
-import type { FaceKey } from "./CubeFace";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import SpeakerFace, { SECTIONS, SIZE, type Section } from "./SpeakerFace";
+import type { FaceKey } from "./SpeakerFace";
 
 export { SECTIONS };
-export type { Section } from "./CubeFace";
+export type { Section } from "./SpeakerFace";
 import { siteConfig } from "@/data/siteConfig";
 import { usePrefersReducedMotion } from "@/hooks/useMediaQuery";
 
-/** Euler targets that bring each face toward the camera (accumulated, X-first). */
+/** Euler targets that bring each wall toward the camera (accumulated, X-first). */
 const FACE_TARGET: Record<FaceKey, [number, number]> = {
   front: [0, 0],
   right: [0, -Math.PI / 2],
@@ -31,7 +32,12 @@ interface Props {
   clearFocus: () => void;
 }
 
-export default function QRCube({
+/**
+ * The 3D speaker: rounded dark-metal cabinet whose six walls carry a driver
+ * cone, a QR imprint and a page button. Same rotation/focus/drag behaviour
+ * as the original QR cube — walls are rotated to the camera on selection.
+ */
+export default function Speaker({
   hovered,
   setHovered,
   onNavigate,
@@ -52,10 +58,8 @@ export default function QRCube({
   const [flash, setFlash] = useState<Section | null>(null);
 
   const baseSpeed = useMemo(() => siteConfig.cube.rotationSpeed, []);
-  const cubeBoxGeometry = useMemo(
-    () => new THREE.BoxGeometry(SIZE * 1.001, SIZE * 1.001, SIZE * 1.001),
-    [],
-  );
+  const body = useMemo(() => new RoundedBoxGeometry(SIZE, SIZE, SIZE, 4, 0.16), []);
+  useEffect(() => () => body.dispose(), [body]);
   const { gl } = useThree();
 
   /* user-driven inertia from wrapper drag events */
@@ -92,7 +96,7 @@ export default function QRCube({
     };
   }, [gl, dragging]);
 
-  /* external focus request (keyboard/cube nav buttons) */
+  /* external focus request (keyboard/nav buttons) */
   useEffect(() => {
     if (!focusFace) return;
     focus.current = focusFace;
@@ -167,25 +171,20 @@ export default function QRCube({
 
   return (
     <group ref={group}>
-      {/* inner core glow */}
-      <mesh>
-        <sphereGeometry args={[SIZE * 0.18, 16, 16]} />
-        <meshBasicMaterial color={flash?.color ?? "#7d5cff"} transparent opacity={flash ? 0.75 : 0.4} />
+      {/* rounded dark-metal cabinet */}
+      <mesh geometry={body}>
+        <meshStandardMaterial
+          color="#0c0c11"
+          metalness={0.85}
+          roughness={0.36}
+          emissive={flash?.color ?? "#000000"}
+          emissiveIntensity={flash ? 0.16 : 0.04}
+        />
       </mesh>
 
-      {/* skeleton edges */}
-      <lineSegments>
-        <edgesGeometry args={[cubeBoxGeometry]} />
-        <lineBasicMaterial
-          color={hovered ? "#ffffff" : "#3a3a44"}
-          transparent
-          opacity={hovered ? 0.85 : 0.5}
-        />
-      </lineSegments>
-
-      {/* the six interactive faces */}
+      {/* the six interactive walls */}
       {SECTIONS.map((section, i) => (
-        <CubeFace
+        <SpeakerFace
           key={section.face}
           section={section}
           faceIndex={i}

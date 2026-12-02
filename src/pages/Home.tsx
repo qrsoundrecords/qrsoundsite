@@ -38,7 +38,7 @@ export default function Home() {
   return (
     <>
       {/* ============================================================ */}
-      {/* HERO — the QR cube                                            */}
+      {/* HERO — the 3D speaker                                          */}
       {/* ============================================================ */}
       <section className="relative flex min-h-[100svh] flex-col overflow-hidden">
         <div className="tech-grid pointer-events-none absolute inset-0" aria-hidden />
@@ -54,10 +54,10 @@ export default function Home() {
           style={{ background: "var(--accent-pink)" }}
         />
 
-        {/* cube layout: side text (xl) / stacked (mobile) */}
-        <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-center gap-8 px-5 pt-24 pb-10 md:px-10 xl:grid-cols-[1fr_minmax(480px,0.95fr)_1fr]">
+        {/* speaker layout: side text (2xl) / stacked full-width (below) */}
+        <div className="mx-auto grid w-full max-w-[1600px] flex-1 items-center gap-8 px-5 pt-24 pb-10 md:px-10 2xl:grid-cols-[1fr_minmax(560px,0.95fr)_1fr]">
           {/* left block */}
-          <div className="relative z-10 order-2 text-left xl:order-1">
+          <div className="relative z-10 order-2 text-left 2xl:order-1">
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -83,7 +83,7 @@ export default function Home() {
               className="display mt-6 max-w-[360px] text-[15px] leading-relaxed text-mute"
             >
               {siteConfig.tagline}. The QR code is not a label — it is a portal
-              into music. Rotate the structure, scan the frequency.
+              into music. Turn the cabinet, scan the frequency.
             </motion.p>
 
             {/* genres */}
@@ -116,12 +116,12 @@ export default function Home() {
             </motion.div>
           </div>
 
-          {/* cube */}
+          {/* speaker */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.15, duration: 1, ease }}
-            className="relative order-1 h-[52svh] min-h-[340px] md:h-[62svh] xl:order-2 xl:h-[78svh]"
+            className="relative order-1 h-[52svh] min-h-[340px] md:h-[62svh] 2xl:order-2 2xl:h-[78svh]"
           >
             <CubeNavigation reducedMotion={Boolean(reduced)} satellites={20} />
 
@@ -136,12 +136,12 @@ export default function Home() {
           </motion.div>
 
           {/* right block */}
-          <div className="relative z-10 order-3 flex flex-col items-start gap-10 xl:items-end xl:text-right">
+          <div className="relative z-10 order-3 flex flex-col items-start gap-10 2xl:items-end 2xl:text-right">
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.9 }}
-              className="mono hidden items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-faint xl:flex"
+              className="mono hidden items-center gap-3 text-[10px] uppercase tracking-[0.28em] text-faint 2xl:flex"
             >
               <Move3d size={13} strokeWidth={1.5} /> Rotate to explore
             </motion.p>
@@ -149,7 +149,7 @@ export default function Home() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.05 }}
-              className="mono hidden text-[10px] uppercase tracking-[0.28em] text-faint xl:block"
+              className="mono hidden text-[10px] uppercase tracking-[0.28em] text-faint 2xl:block"
             >
               Explore the frequency
             </motion.p>
@@ -160,11 +160,11 @@ export default function Home() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.7, duration: 0.7, ease }}
               >
-                <Link to={`/releases/${upcoming.slug}`} className="group block xl:text-right">
+                <Link to={`/releases/${upcoming.slug}`} className="group block 2xl:text-right">
                   <p className="mono mb-2 text-[10px] uppercase tracking-[0.24em] text-pink">
                     ● Upcoming · {upcoming.catalogNumber}
                   </p>
-                  <div className="flex items-center gap-4 xl:flex-row-reverse">
+                  <div className="flex items-center gap-4 2xl:flex-row-reverse">
                     <span className="block h-14 w-14 shrink-0 overflow-hidden border border-line">
                       <GeneratedCover
                         seed={upcoming.id}

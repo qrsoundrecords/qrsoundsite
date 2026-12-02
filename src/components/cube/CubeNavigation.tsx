@@ -10,8 +10,8 @@ import {
 } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
-import { SECTIONS, type Section } from "./QRCube";
-import type { FaceKey } from "./CubeFace";
+import { SECTIONS, type Section } from "./Speaker";
+import type { FaceKey } from "./SpeakerFace";
 
 export type { Section };
 import FallbackCube from "./FallbackCube";
@@ -50,8 +50,8 @@ const ROUTES: Record<Section["name"], string> = {
 };
 
 /**
- * Hero cube integration layer: WebGL detection, drag/hover state, cursor
- * label and routing on face select. The header menu always remains a
+ * Hero speaker navigation layer: WebGL detection, drag/hover state, cursor
+ * label and routing on wall select. The header menu always remains a
  * parallel, fully accessible navigation path.
  */
 export default function CubeNavigation({
@@ -98,7 +98,7 @@ export default function CubeNavigation({
     <div
       ref={wrapper}
       className="relative h-full w-full select-none"
-      aria-label="Interactive QR cube navigation"
+      aria-label="Interactive 3D speaker navigation"
     >
       {hasWebGL ? (
         <Suspense

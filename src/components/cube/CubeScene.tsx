@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState, type MutableRefObject, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import QRCube, { SECTIONS } from "./QRCube";
-import type { FaceKey } from "./CubeFace";
-import type { Section } from "./CubeFace";
+import Speaker, { SECTIONS } from "./Speaker";
+import type { FaceKey } from "./SpeakerFace";
+import type { Section } from "./SpeakerFace";
 
 export { SECTIONS };
 export type { Section, FaceKey };
@@ -92,6 +92,37 @@ function PointerTracker({ pointer }: { pointer: MutableRefObject<{ x: number; y:
   return null;
 }
 
+/* ------------------------------------------------------------------ */
+/* Camera fit — keeps the whole speaker (body + halo) inside narrow    */
+/* canvases so it is never cut off at the sides.                       */
+/* ------------------------------------------------------------------ */
+
+function FitCamera() {
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  const inited = useRef(false);
+
+  useFrame((_, dt) => {
+    const cam = camera as THREE.PerspectiveCamera;
+    if (!cam.isPerspectiveCamera) return;
+    const aspect = size.width / Math.max(size.height, 1);
+    const halfTan = Math.tan((cam.fov * Math.PI) / 360);
+    const radius = SIZE_SAT * 0.88;
+    const fit = (radius / halfTan) * Math.max(1, 1 / aspect);
+    const target = THREE.MathUtils.clamp(fit, 7.6, 14);
+
+    if (!inited.current) {
+      cam.position.z = target;
+      inited.current = true;
+    } else {
+      cam.position.z += (target - cam.position.z) * Math.min(1, dt * 5);
+    }
+    cam.lookAt(0, 0, 0);
+  });
+
+  return null;
+}
+
 /* Pause the render loop while the tab/document is hidden. */
 function useDocumentVisibility() {
   const [visible, setVisible] = useState(() => document.visibilityState !== "hidden");
@@ -143,8 +174,9 @@ export default function CubeScene({
     >
       {fallback}
       <PointerTracker pointer={pointer} />
+      <FitCamera />
       <Lights />
-      <QRCube
+      <Speaker
         hovered={hovered}
         setHovered={setHovered}
         dragging={dragging}

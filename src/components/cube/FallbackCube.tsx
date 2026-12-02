@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { SECTIONS } from "./QRCube";
+import { SECTIONS } from "./SpeakerFace";
 
 const ROUTES: Record<string, string> = {
   Home: "/",
@@ -11,7 +11,7 @@ const ROUTES: Record<string, string> = {
 };
 
 /**
- * Pure-CSS flat "unfolded cube" — used when WebGL is unavailable or on
+ * Pure-CSS flat "unfolded cabinet" — used when WebGL is unavailable or on
  * very low-power devices. Fully keyboard accessible.
  */
 export default function FallbackCube({

@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 /**
- * Full-screen mobile navigation. Always available — the 3D cube is never
+ * Full-screen mobile navigation. Always available — the 3D speaker is never
  * the only way to navigate (per accessibility & mobile requirements).
  */
 export default function MobileMenu({
