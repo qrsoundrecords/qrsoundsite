@@ -2,7 +2,7 @@ import { Navigate, useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
-import { getArtist, getArtistReleases, genreAccent } from "@/lib/catalog";
+import { getArtist, getArtistReleases, artistGenres, genreAccent } from "@/lib/catalog";
 import { imageOrFallbackArtist } from "@/components/artists/imageOrFallbackArtist";
 import ReleaseCard from "@/components/releases/ReleaseCard";
 import { PLATFORM_LABELS } from "@/data/siteConfig";
@@ -14,7 +14,8 @@ export default function ArtistDetails() {
 
   if (!artist) return <Navigate to="/artists" replace />;
 
-  const accent = genreAccent(artist.genres[0] ?? "Electronic");
+  const genres = artistGenres(artist);
+  const accent = genreAccent(genres[0] ?? "Electronic");
   const rels = getArtistReleases(artist.name);
   const links = Object.entries(artist.links).filter(([, v]) => Boolean(v)) as [string, string][];
 
@@ -59,7 +60,7 @@ export default function ArtistDetails() {
             <h1 className="stencil mt-4 text-[clamp(2.2rem,5vw,4rem)] leading-none">{artist.name}</h1>
 
             <div className="mono mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[10px] uppercase tracking-[0.2em] text-mute">
-              {artist.genres.map((g) => (
+              {genres.map((g) => (
                 <span key={g} className="border border-line px-2.5 py-1">
                   {g}
                 </span>

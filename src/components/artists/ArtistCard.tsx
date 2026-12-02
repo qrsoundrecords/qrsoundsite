@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { imageOrFallbackArtist } from "./imageOrFallbackArtist";
-import { getArtistReleases, genreAccent } from "@/lib/catalog";
+import { getArtistReleases, artistGenres, genreAccent } from "@/lib/catalog";
 import type { Artist } from "@/data/artists";
 
 /** Abstract generated portrait — used deliberately instead of stock faces. */
 export default function ArtistCard({ artist, index = 0 }: { artist: Artist; index?: number }) {
   const count = getArtistReleases(artist.name).length;
-  const accent = genreAccent(artist.genres[0] ?? "Electronic");
+  const genres = artistGenres(artist);
+  const accent = genreAccent(genres[0] ?? "Electronic");
   return (
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -31,7 +32,7 @@ export default function ArtistCard({ artist, index = 0 }: { artist: Artist; inde
         <div className="mt-3.5 flex items-baseline justify-between gap-2">
           <h3 className="display text-[16px] font-semibold">{artist.name}</h3>
           <span className="mono truncate text-[9px] uppercase tracking-[0.18em] text-faint">
-            {artist.genres[0]}
+            {genres[0]}
           </span>
         </div>
       </Link>

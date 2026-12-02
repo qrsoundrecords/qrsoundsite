@@ -40,7 +40,8 @@ export const siteConfig: SiteConfig = {
     { label: "Instagram", url: "https://instagram.com/qrsoundrecords" }, // TODO: replace with the real profile URL
     { label: "YouTube", url: "https://www.youtube.com/results?search_query=qrsoundrecords" }, // TODO: replace with the real channel URL
   ],
-  genres: ["Melodic Techno", "Melodic House", "Indie Dance", "House", "Electronic"],
+  // Genres as classified by Beatport across the catalogue (see releases.ts).
+  genres: ["Melodic House & Techno", "Indie Dance"],
   genreAccents: {
     "Melodic Techno": "var(--accent-purple)",
     "Melodic House": "var(--accent-purple)",
@@ -57,7 +58,7 @@ export const siteConfig: SiteConfig = {
     rotationSpeed: 0.14,
     hint: "ROTATE TO EXPLORE",
   },
-  latestReleaseSlug: "love-is",
+  latestReleaseSlug: "in-da-club",
 };
 
 /** Platform link display/label order used on release & artist pages. */

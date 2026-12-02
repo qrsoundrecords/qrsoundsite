@@ -75,6 +75,19 @@ export function getReleaseArtists(release: Release): Artist[] {
     .filter((a): a is Artist => Boolean(a));
 }
 
+/**
+ * Genres an artist actually releases under — derived from the catalogue so
+ * artist pages always match the real classification in `releases.ts`.
+ * Falls back to the hand-written list for artists without credited releases.
+ */
+export function artistGenres(artist: Artist): string[] {
+  const rels = getArtistReleases(artist.name);
+  if (rels.length === 0) return artist.genres;
+  const set = new Set<string>();
+  for (const r of rels) for (const g of r.genres) set.add(g);
+  return [...set];
+}
+
 /* ------------------------------------------------------------------ */
 /* Search                                                              */
 /* ------------------------------------------------------------------ */
@@ -109,7 +122,8 @@ export function searchCatalog(query: string, limit = 24): SearchHit[] {
   }
 
   for (const a of artists) {
-    if (![a.name, ...a.genres].some((f) => norm(f).includes(q))) continue;
+    const genres = artistGenres(a);
+    if (![a.name, ...genres].some((f) => norm(f).includes(q))) continue;
     push({
       type: "artist",
       id: a.id,
@@ -117,7 +131,7 @@ export function searchCatalog(query: string, limit = 24): SearchHit[] {
       subtitle: `${getArtistReleases(a.name).length} releases on QR Sound`,
       image: a.image ?? "",
       url: `/artists/${a.slug}`,
-      accent: genreAccent(a.genres[0] ?? "Electronic"),
+      accent: genreAccent(genres[0] ?? "Electronic"),
     });
   }
 

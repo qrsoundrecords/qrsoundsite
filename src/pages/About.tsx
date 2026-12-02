@@ -19,8 +19,8 @@ export default function About() {
     {
       id: "direction",
       kicker: "Musical direction",
-      title: "Melodic Techno / Melodic House / Indie Dance / House",
-      body: "The main musical directions of the label are Melodic Techno, Melodic House, Indie Dance and House — wide, emotional, club-rooted electronic music with a strong melodic core. [Replace this placeholder text].",
+      title: "Melodic House & Techno / Indie Dance",
+      body: "The main musical directions of the label are Melodic House & Techno and Indie Dance — wide, emotional, club-rooted electronic music with a strong melodic core. [Replace this placeholder text].",
     },
     {
       id: "vision",
@@ -38,7 +38,7 @@ export default function About() {
       id: "visual",
       kicker: "Visual identity",
       title: "The code is the portal",
-      body: "The name gives the graphics: the QR code — a machine-readable pattern that opens a link — becomes the symbol and navigation of the label itself. Off-white paper, black ink, one saturated disc per genre, torn concrete geometry. And in the middle of the screen: a three-dimensional cube built from the same patterns. Scan it and you are inside the music. [Replace this placeholder text].",
+      body: "The name gives the graphics: the QR code — a machine-readable pattern that opens a link — becomes the symbol and navigation of the label itself. Off-white paper, black ink, one saturated disc per genre, torn concrete geometry. And in the middle of the screen: a three-dimensional speaker cabinet whose walls are stamped with the same QR patterns — every wall a door into the music. Scan it and you are inside. [Replace this placeholder text].",
     },
   ];
 
@@ -108,7 +108,7 @@ export default function About() {
           <span className="flex items-center gap-3">Submit your demo</span>
         </Button>
         <Link to="/" className="mono ml-auto text-[11px] uppercase tracking-[0.2em] text-faint hover:text-ink">
-          Back to the cube ↑
+          Back to the speaker ↑
         </Link>
       </div>
     </div>

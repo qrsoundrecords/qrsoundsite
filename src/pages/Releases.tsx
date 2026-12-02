@@ -4,11 +4,10 @@ import ReleaseGrid from "@/components/releases/ReleaseGrid";
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { filterReleases } from "@/lib/catalog";
 
-const GENRES = ["all", "Melodic Techno", "Melodic House", "Indie Dance", "Indie Tech", "House", "Electronic"] as const;
-const first = GENRES[0];
+const first = "all";
 
 export default function Releases() {
-  usePageMeta("releases", "Catalog of QR Sound Records — melodic techno, melodic house, indie dance and house releases on vinyl-grade digital.");
+  usePageMeta("releases", "Catalog of QR Sound Records — melodic house & techno and indie dance releases, 2021 to today.");
   const [genre, setGenre] = useState<string>(String(first));
   const [status, setStatus] = useState<StatusFilter>("all");
   const [sort, setSort] = useState<SortOrder>("newest");

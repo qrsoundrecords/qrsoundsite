@@ -4,7 +4,8 @@
 > electronic music label, built with React + TypeScript + Vite + Three.js
 > (React Three Fiber) + Framer Motion + Tailwind CSS v4.
 
-The centerpiece is an interactive 3D QR-style cube: each of its six faces is a
+The centerpiece is an interactive 3D speaker cabinet: each of its six walls
+carries a QR imprint, a driver cone and a glowing button linking to a
 navigation section (Home, Releases, Artists, About, Contact, Search). The site
 never relies on 3D alone — the header menu, mobile menu and footer always give
 parallel access to every page.
@@ -38,10 +39,10 @@ src/
   data/
     releases.ts             Release catalogue (source of truth)
     artists.ts              Artist roster (source of truth)
-    siteConfig.ts           Label name, contacts, socials, genres, cube settings
+    siteConfig.ts           Label name, contacts, socials, genres, 3D settings
   components/
-    cube/                   QRCube, CubeFace, CubeScene, CubeNavigation,
-                            FallbackCube (CSS cube when WebGL is unavailable)
+    cube/                   Speaker, SpeakerFace, CubeScene, CubeNavigation,
+                            FallbackCube (CSS cabinet when WebGL is unavailable)
     releases/               Cards, grid, filters, player, generated covers
     artists/                Cards & grid
     search/                 ⌘K search overlay
@@ -65,13 +66,13 @@ src/
 
 ```ts
 {
-  id: "rel-027",
+  id: "rel-my-new-release",
   slug: "my-new-release",          // used in the URL: /releases/my-new-release
-  catalogNumber: "QRS 027",
+  catalogNumber: "QRS053",
   title: "My New Release",
   artists: ["QBAS"],               // display names, exact match with artists.ts
   releaseDate: "2026-05-01",       // ISO date
-  genres: ["Melodic Techno"],
+  genres: ["Indie Dance"],        // "Melodic House & Techno" | "Indie Dance"
   status: "out-now",               // "out-now" | "upcoming"
   cover: "/images/releases/my-new-release.jpg",
   description: "Short editorial text…",
@@ -124,7 +125,7 @@ photos of people).
 ### Editing label info
 
 Everything operational lives in `src/data/siteConfig.ts`: email, social links,
-tagline, location, genre accents, cube rotation speed, latest-release slug.
+tagline, location, genre accents, 3D speaker rotation speed, latest-release slug.
 Some social URLs are marked `// TODO` — replace them with the real profiles.
 
 ### Adding a genre
@@ -164,16 +165,18 @@ Spam protection: a hidden honeypot field plus full server-side re-validation.
 
 ---
 
-## 3D cube notes
+## 3D speaker notes
 
 - Renders only on the home page (code-split Three.js chunk) — other pages stay
   light.
-- Drag to spin (inertia + auto-rotate + cursor parallax); hover a face to see a
-  DOM label; click to focus the face and navigate.
+- Drag to spin (inertia + auto-rotate + cursor parallax); hover a wall to see a
+  DOM label; click to focus the wall and navigate. The camera automatically
+  pulls back on narrow canvases so the cabinet is never cut off.
 - `prefers-reduced-motion`: auto-rotation and satellites are reduced; the film
   grain animation is disabled.
 - Tab hidden → render loop pauses.
-- No WebGL → `FallbackCube`, a pure-CSS "unfolded cube" with the same six links.
+- No WebGL → `FallbackCube`, a pure-CSS "unfolded cabinet" with the same six
+  links.
 
 Keyboard (site-wide): `/` or `⌘K` opens search, `Esc` closes it, `↑ ↓`
 navigate results, `Enter` opens the selected result.
@@ -218,10 +221,9 @@ GitHub Pages the form shows the "not configured" state by design.
 
 ## Known placeholders (safe to delete)
 
-- Catalog numbers of pre-2025 releases (`QRS 010`–`025`) are **demo values** —
-  Bandcamp does not expose the real numbers; confirm with the label.
+- `clock-work` (QRS003, The Dual Personality) has no store page and no cover —
+  the site renders the generated QR artwork and hides the buy links. Its genre
+  is inferred from the label's classification of that period.
 - All artist bios are marked `PLACEHOLDER BIO` and artist portraits are
   intentionally abstract generated visuals.
 - Some label social URLs in `siteConfig.ts` are marked `// TODO`.
-- QBAS "Stop Ignore It" (`QRS 026`) is the expected upcoming release; the cover
-  file is not yet added (generated artwork shows in its place).
