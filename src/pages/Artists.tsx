@@ -3,7 +3,7 @@ import { artists } from "@/data/artists";
 import ArtistGrid from "@/components/artists/ArtistGrid";
 
 export default function Artists() {
-  usePageMeta("artists", "The QR Sound Records roster — producers of melodic techno, melodic house, indie dance and house.");
+  usePageMeta("artists", "The QR Sound Records roster — producers of melodic house & techno and indie dance from İstanbul and beyond.");
   return (
     <div className="mx-auto max-w-[1600px] px-5 pt-28 pb-24 md:px-10 md:pt-36">
       <header className="mb-10 md:mb-14">
