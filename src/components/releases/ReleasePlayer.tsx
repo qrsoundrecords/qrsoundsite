@@ -120,7 +120,9 @@ export default function ReleasePlayer({ release }: { release: Release }) {
 
       {!release.tracks.some((t) => t.audioUrl) && (
         <p className="mono mt-4 text-[10px] uppercase tracking-[0.2em] text-faint">
-          Audio previews coming soon — full streams available on the platforms below
+          {Object.values(release.links).some(Boolean)
+            ? "Audio previews coming soon — full streams available on the platforms below"
+            : "Audio previews coming soon"}
         </p>
       )}
     </div>
